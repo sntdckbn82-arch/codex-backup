@@ -1,4 +1,4 @@
-"""Copy selected Markdown rules into a fresh directory. Python 3.9+."""
+"""Copy selected rule files into a fresh directory. Python 3.9+."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -20,20 +20,26 @@ def safe(path):
     return path.read_bytes()
 
 
+def validate(names):
+    check(0 < len(names) <= 100 and len(set(names)) == len(names), "Invalid selection")
+    check(len({n.casefold() for n in names}) == len(names), "Case collision")
+    for name in names:
+        parts = name.split("/")
+        check(len(parts) <= 12 and all(p and not p.startswith(".") and
+              all(c.isalnum() or c in "-_." for c in p) and not p.endswith(".")
+              and not Path(p).is_reserved() for p in parts), "Invalid relative name")
+        check(parts[-1] in ("AGENTS.md", "SKILL.md", "openai.yaml", "README.md", "check_files.py"), "Unsupported file")
+
+
 def transfer(src, dst, names=None):
     restoring = names is None
     if restoring:
         manifest = json.loads(safe(src / "manifest.json"))
         check(isinstance(manifest, dict), "Invalid manifest")
         names = list(manifest)
-    check(0 < len(names) <= 100 and len(set(names)) == len(names), "Invalid selection")
+    validate(names)
     data, hashes = {}, {}
     for name in names:
-        parts = name.split("/")
-        check(len(parts) <= 12 and all(p and not p.startswith(".") and
-              all(c.isalnum() or c in "-_." for c in p) and not p.endswith(".")
-              and not Path(p).is_reserved() for p in parts), "Invalid relative name")
-        check(parts[-1] in ("AGENTS.md", "SKILL.md"), "Only AGENTS.md and SKILL.md")
         content = safe(src / name)
         content.decode("utf-8")
         data[name] = content

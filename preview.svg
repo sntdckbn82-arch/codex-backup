@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="280" viewBox="0 0 840 280">
+<rect width="840" height="280" rx="18" fill="#101827"/>
+<g font-family="monospace" font-size="19">
+<text x="32" y="45" fill="#fcabbc">05 / CODEX TOOLKIT     BACKUP</text>
+<text x="32" y="94" fill="#a4b2ca">$ python -B test_toolkit.py</text>
+<text x="32" y="140" fill="#fcabbc">PASS</text><text x="108" y="140" fill="#edf3fa">Copy, readback and digest checks</text>
+<text x="32" y="176" fill="#fcabbc">PASS</text><text x="108" y="176" fill="#edf3fa">Encrypted round trip</text>
+<text x="32" y="212" fill="#fcabbc">PASS</text><text x="108" y="212" fill="#edf3fa">Wrong password and damaged archive</text>
+</g></svg>
